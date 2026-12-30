@@ -30,7 +30,8 @@ workflow: {
           mise install node
           mise exec -- npm ci
           mise exec -- npm test
-          export CHROME_PATH="$(command -v google-chrome)"
+          CHROME_PATH="$(command -v google-chrome)"
+          export CHROME_PATH
           test -x "$CHROME_PATH"
           "$CHROME_PATH" --version
           mise exec -- npm run build
