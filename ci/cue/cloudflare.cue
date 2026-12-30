@@ -1,6 +1,6 @@
 package ci
 workflow: {
-  name: "Cloudflare static CV (manual)"
+  name: "cloudflare static cv (manual)"
   "on": workflow_dispatch: inputs: {
     mode: {description:"Preview upload or reviewed production artifact deployment",type:"choice",options:["preview","production"],default:"preview",required:true}
     preview_run_id: {description:"Successful preview run ID (required for production)",type:"string",required:false}
