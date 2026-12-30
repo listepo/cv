@@ -39,7 +39,7 @@ def validate(root):
     require(not re.search(r"<form\b", html, re.I), "unexpected form in personal site")
     for source, alias in [("index.html", "cv/index.html"), ("print/index.html", "cv/print/index.html")]:
         require((root / source).read_bytes() == (root / alias).read_bytes(), "alias differs")
-    require((root / "_redirects").read_text() == "/cv /cv/ 301\n/cv/print /print/ 301\n", "legacy redirect differs")
+    require((root / "_redirects").read_text() == "/cv /cv/ 301\n/cv/print /print/ 301\n/print /print/ 301\n", "legacy redirect differs")
     require((root / "_headers").read_text() == "/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n", "asset cache header differs")
 
 def main():
@@ -57,7 +57,7 @@ def main():
             require(not target.exists(), "alias unexpectedly already exists")
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root / source, target)
-        (root / "_redirects").write_text("/cv /cv/ 301\n/cv/print /print/ 301\n")
+        (root / "_redirects").write_text("/cv /cv/ 301\n/cv/print /print/ 301\n/print /print/ 301\n")
         (root / "_headers").write_text("/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n")
         validate(root)
         args.manifest.write_text(json.dumps(manifest(root, args.commit, args.preview_run_id), indent=2) + "\n")
